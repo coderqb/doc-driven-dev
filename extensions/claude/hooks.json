@@ -1,0 +1,9 @@
+{
+  "skill": "doc-driven-dev",
+  "source": "../../SKILL.md",
+  "notes": [
+    "此文件是工具特有增强示例，不替代 SKILL.md。",
+    "如果工具支持前后置钩子，可在代码生成前读取 readme-docs/01_project-info.md 和 readme-docs/02_dev-guidelines.md。",
+    "如果工具支持代码生成后检查，可按 SKILL.md 的输出结构补充边界检查与文档同步建议。"
+  ]
+}

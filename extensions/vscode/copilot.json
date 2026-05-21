@@ -1,0 +1,9 @@
+{
+  "skill": "doc-driven-dev",
+  "source": "../../SKILL.md",
+  "instructions": [
+    "优先按照 SKILL.md 的流程执行任务。",
+    "先读取 readme-docs 核心文档，再输出计划。",
+    "保持边界检查与文档同步建议。"
+  ]
+}

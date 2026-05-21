@@ -1,0 +1,66 @@
+name: doc-driven-coding-core
+version: 0.1.0
+description: >-
+  第一版文档驱动 AI 辅助编程 Skill。以 readme-docs 作为项目记忆、团队偏好与历史决策的主要来源，
+  在编码前读取文档、唤醒上下文、生成计划、完成实现并给出边界检查与文档同步建议。
+
+entry_prompt: SKILL.md
+review_checklist: skill/prompts/review-checklist.md
+legacy_prompt: skill/prompts/core-skill.md
+
+document_root: readme-docs
+
+required_documents:
+  - readme-docs/01_project-info.md
+  - readme-docs/02_dev-guidelines.md
+
+optional_documents:
+  - readme-docs/03_biz-modules.md
+  - readme-docs/04_api-spec.md
+  - readme-docs/05_data-model.md
+  - readme-docs/06_decision-notes.md
+  - readme-docs/10_change-log.md
+
+capabilities:
+  - preflight_read
+  - context_routing
+  - project_memory_recall
+  - implementation_planning
+  - boundary_and_preference_review
+  - doc_sync_suggestion
+  - onboarding_answer
+
+task_types:
+  - coding
+  - design
+  - review
+  - onboarding
+  - explanation
+
+workflow:
+  - detect_task_type
+  - load_required_documents
+  - load_relevant_optional_documents
+  - recall_context_and_preferences
+  - extract_hard_boundaries
+  - produce_plan
+  - implement_or_answer
+  - run_boundary_and_preference_review
+  - suggest_document_updates
+
+output_sections:
+  - 任务理解
+  - 已读取文档
+  - 关键背景与偏好
+  - 实施计划
+  - 代码或方案
+  - 边界检查与反思
+  - 文档同步建议
+  - 风险与待确认项
+
+guardrails:
+  - 没有读取核心文档前，不假装已经理解项目
+  - 文档优先用于增强理解，而不是压制合理发挥
+  - 文档冲突时，先指出冲突并解释取舍
+  - 文档缺失时，先暴露缺口并标注假设
+  - 仅将高风险内容视为硬边界
